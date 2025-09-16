@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.rezende.hybrid_service_app_frontend.data.remote.ApiService
+import com.rezende.hybrid_service_app_frontend.data.remote.dto.CnhRegisterRequest
+import com.rezende.hybrid_service_app_frontend.data.remote.dto.DriverProfileResponse
 import com.rezende.hybrid_service_app_frontend.data.remote.dto.LoginRequest
 import com.rezende.hybrid_service_app_frontend.data.remote.dto.LoginResponse
 import com.rezende.hybrid_service_app_frontend.data.remote.dto.RegisterRequest
@@ -41,7 +43,15 @@ import com.rezende.hybrid_service_app_frontend.data.remote.dto.RegisterResponse
 import com.rezende.hybrid_service_app_frontend.data.repositories.UserRepository
 import com.rezende.hybrid_service_app_frontend.ui.navigation.Screen
 
-
+/**
+ * Tela de login principal.
+ *
+ * Exibe os campos de e-mail e senha, botão de login, link para cadastro
+ * e trata o estado de login via [LoginViewModel].
+ *
+ * @param navController Usado para navegação entre telas.
+ * @param viewModel ViewModel responsável pela lógica de login.
+ */
 @Composable
 fun LoginScreen(navController: NavController, viewModel: LoginViewModel) {
 
@@ -59,8 +69,9 @@ fun LoginScreen(navController: NavController, viewModel: LoginViewModel) {
     ) {
         Spacer(modifier = Modifier.height(70.dp))
 
+        // Título da tela
         Text(
-            text = "Login",
+            text = "Driver Login",
             color = Color.White,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
@@ -70,6 +81,7 @@ fun LoginScreen(navController: NavController, viewModel: LoginViewModel) {
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        // Campo de e-mail
         OutlinedTextField(
             value = email,
             onValueChange = { viewModel.onEmailChange(it) },
@@ -86,6 +98,7 @@ fun LoginScreen(navController: NavController, viewModel: LoginViewModel) {
 
         Spacer(modifier = Modifier.height(12.dp))
 
+        // Campo de senha
         OutlinedTextField(
             value = password,
             onValueChange = { viewModel.onPasswordChange(it) },
@@ -102,6 +115,7 @@ fun LoginScreen(navController: NavController, viewModel: LoginViewModel) {
 
         Spacer(modifier = Modifier.height(8.dp))
 
+        // Link "Esqueceu a senha?"
         Text(
             text = "Forgot password?",
             color = Color.White,
@@ -126,7 +140,7 @@ fun LoginScreen(navController: NavController, viewModel: LoginViewModel) {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        //SocialLoginRow()
+        // SocialLoginRow()
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -142,26 +156,34 @@ fun LoginScreen(navController: NavController, viewModel: LoginViewModel) {
                 }
             )
         }
+
         Spacer(modifier = Modifier.height(24.dp))
+
         HandleLoginResult(result = loginResult, navController = navController)
     }
 }
 
+/**
+ * Composable responsável por tratar os diferentes estados do login.
+ *
+ * @param result Estado atual do login.
+ * @param navController Usado para redirecionar em caso de sucesso.
+ */
 @Composable
 fun HandleLoginResult(result: LoginResult, navController: NavController) {
-
     when (result) {
         is LoginResult.Loading -> CircularProgressIndicator(color = Color(0xFFFFC107))
+
         is LoginResult.Success -> {
             Text("Login bem-sucedido!", color = Color.Green)
             Text("Token: ${result.response.token}")
-
             LaunchedEffect(Unit) {
-                navController.navigate(Screen.Home.route) {
-                    popUpTo(Screen.Login.route) { inclusive = true}
+                navController.navigate(Screen.HomeDriver.route) {
+                    popUpTo(Screen.Login.route) { inclusive = true }
                 }
             }
         }
+
         is LoginResult.Error -> {
             Text(
                 text = result.message ?: "Ocorreu um erro desconhecido",
@@ -169,7 +191,8 @@ fun HandleLoginResult(result: LoginResult, navController: NavController) {
                 textAlign = TextAlign.Center
             )
         }
-        is LoginResult.Idle -> { }
+
+        is LoginResult.Idle -> { /* Estado inicial, não faz nada */ }
     }
 }
 
@@ -177,9 +200,8 @@ fun HandleLoginResult(result: LoginResult, navController: NavController) {
 @Preview(showBackground = true)
 @Composable
 fun LoginPreview() {
-
     val fakeApiService: ApiService = object : ApiService {
-        override suspend fun registerCustomer(request: RegisterRequest): RegisterResponse {
+        suspend fun registerCustomer(request: RegisterRequest): RegisterResponse {
             TODO("Not yet implemented for Preview")
         }
 
@@ -188,6 +210,10 @@ fun LoginPreview() {
         }
 
         override suspend fun login(request: LoginRequest): LoginResponse {
+            TODO("Not yet implemented")
+        }
+
+        override suspend fun submitOnboarding(request: CnhRegisterRequest): DriverProfileResponse {
             TODO("Not yet implemented")
         }
     }

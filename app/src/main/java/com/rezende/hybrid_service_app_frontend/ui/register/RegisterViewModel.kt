@@ -57,7 +57,7 @@ class RegisterViewModel(private val repository: UserRepository): ViewModel() {
                     email = _email.value,
                     password = _password.value
                 )
-                val response: RegisterResponse = repository.registerCustomer(request)
+                val response: RegisterResponse = repository.registerDriver(request)
                 _registerState.value = response
             } catch (e: Exception) {
                 e.printStackTrace()

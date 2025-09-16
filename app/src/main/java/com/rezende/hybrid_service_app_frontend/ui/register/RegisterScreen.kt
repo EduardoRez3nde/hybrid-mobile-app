@@ -37,6 +37,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.rezende.hybrid_service_app_frontend.data.remote.ApiService
+import com.rezende.hybrid_service_app_frontend.data.remote.dto.CnhRegisterRequest
+import com.rezende.hybrid_service_app_frontend.data.remote.dto.DriverProfileResponse
 import com.rezende.hybrid_service_app_frontend.data.remote.dto.LoginRequest
 import com.rezende.hybrid_service_app_frontend.data.remote.dto.LoginResponse
 import com.rezende.hybrid_service_app_frontend.data.remote.dto.RegisterRequest
@@ -111,7 +113,7 @@ fun RegisterScreen(navController: NavController, viewModel: RegisterViewModel) {
         Spacer(modifier = Modifier.height(12.dp))
 
         OutlinedTextField(
-            value = firstName,
+            value = lastName,
             onValueChange = { viewModel.onLastNameChange(it) },
             placeholder = { Text("Lastname") },
             modifier = Modifier.fillMaxWidth(),
@@ -198,15 +200,16 @@ fun RegisterPreview() {
     val navController = rememberNavController()
 
     val fakeApiService: ApiService = object : ApiService {
-        override suspend fun registerCustomer(request: RegisterRequest): RegisterResponse {
-            TODO("Not yet implemented")
-        }
 
         override suspend fun registerDriver(request: RegisterRequest): RegisterResponse {
             TODO("Not yet implemented")
         }
 
         override suspend fun login(request: LoginRequest): LoginResponse {
+            TODO("Not yet implemented")
+        }
+
+        override suspend fun submitOnboarding(request: CnhRegisterRequest): DriverProfileResponse {
             TODO("Not yet implemented")
         }
     }

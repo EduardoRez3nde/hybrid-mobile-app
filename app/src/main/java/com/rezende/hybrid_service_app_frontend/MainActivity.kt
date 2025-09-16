@@ -11,6 +11,8 @@ import androidx.compose.ui.Modifier
 import com.rezende.hybrid_service_app_frontend.ui.register.RegisterScreen
 import com.rezende.hybrid_service_app_frontend.data.remote.RetrofitInstance
 import com.rezende.hybrid_service_app_frontend.data.repositories.UserRepository
+import com.rezende.hybrid_service_app_frontend.ui.dashboard.DriverDashboardViewModel
+import com.rezende.hybrid_service_app_frontend.ui.dashboard.DriverDashboardViewModelFactory
 import com.rezende.hybrid_service_app_frontend.ui.login.LoginViewModel
 import com.rezende.hybrid_service_app_frontend.ui.login.LoginViewModelFactory
 import com.rezende.hybrid_service_app_frontend.ui.navigation.AppNavigation
@@ -31,13 +33,18 @@ class MainActivity : ComponentActivity() {
         LoginViewModelFactory(userRepository)
     }
 
+    private val homeDriverViewModel: DriverDashboardViewModel by viewModels {
+        DriverDashboardViewModelFactory(userRepository)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             Surface(modifier = Modifier.fillMaxWidth()) {
                 AppNavigation(
                     registerViewModel,
-                    loginViewModel
+                    loginViewModel,
+                    homeDriverViewModel
                 )
             }
         }

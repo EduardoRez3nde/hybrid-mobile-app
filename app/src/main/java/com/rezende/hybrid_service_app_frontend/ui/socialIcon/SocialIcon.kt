@@ -16,6 +16,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
+/**
+ * Composable que exibe uma linha horizontal com ícones de login social.
+ *
+ * Atualmente suporta Facebook, Google e LinkedIn.
+ * Cada ícone é representado pela primeira letra do nome da rede social dentro de um círculo.
+ */
 @Composable
 fun SocialLoginRow() {
     Row(
@@ -29,6 +35,11 @@ fun SocialLoginRow() {
     }
 }
 
+/**
+ * Composable que exibe um ícone social individual.
+ *
+ * @param name Nome da rede social. Apenas a primeira letra será exibida como representação do ícone.
+ */
 @Composable
 fun SocialIcon(name: String) {
     Box(
@@ -38,6 +49,10 @@ fun SocialIcon(name: String) {
             .background(Color.White),
         contentAlignment = Alignment.Center
     ) {
-        Text(name.first().toString(), color = Color.Black, fontWeight = FontWeight.Bold)
+        Text(
+            name.first().toString(),
+            color = Color.Black,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
